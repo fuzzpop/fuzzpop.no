@@ -176,7 +176,7 @@ address { font-style: normal; }
 .toc-open, .settings-panel:not([hidden]) { display: flex; }
 .toc-container ul, .settings-panel-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
 .toc-container ul { list-style: none; margin: 0; padding: 0; }
-.toc-container li a, .settings-panel .toc-button {
+.toc-container li a:not(:where(.toc-controls *)), .settings-panel .toc-button {
   align-items: center;
   background: transparent;
   border: 0;
@@ -193,11 +193,11 @@ address { font-style: normal; }
   width: 100%;
 }
 .settings-panel .toc-button { color: var(--white); cursor: pointer; }
-.toc-container li a { color: var(--white); }
-.toc-container li a .icons { fill: currentColor; }
-.toc-container li a:hover, .settings-panel .toc-button:hover { background: var(--grey2); }
-.toc-container a:hover .icons, .toc-button:hover .icons { opacity: 1; }
-.toc-container li a[aria-current="page"] { background: var(--grey2); color: var(--color1); }
+.toc-container li a:not(:where(.toc-controls *)) { color: var(--white); }
+.toc-container li a:not(:where(.toc-controls *)) .icons { fill: currentColor; }
+.toc-container li a:not(:where(.toc-controls *)):hover, .settings-panel .toc-button:hover { background: var(--grey2); }
+.toc-container a:not(:where(.toc-controls *)):hover .icons, .toc-button:hover .icons { opacity: 1; }
+.toc-container li a:not(:where(.toc-controls *))[aria-current="page"] { background: var(--grey2); color: var(--color1); }
 .settings-panel .button-on, .settings-panel .button-on .icons { color: var(--color1); fill: var(--color1); }
 .settings-panel button:disabled { cursor: default; opacity: 0.5; }
 .toc-close-wrap { display: flex; justify-content: center; padding: 10px 10px 24px; }
