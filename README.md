@@ -18,6 +18,8 @@ change saturated artwork. Only monochrome external SVG logos are inverted.
 
 Releases supports `?view=grid` (default), `?view=details` and `?view=table`,
 plus `?artist=NAME`.
+The count and view controls share a full-content-width black bar with 8px
+vertical and 10px horizontal padding, matching the page heading's spacing.
 Table columns resize by dragging a header's right edge, using Pekosoft's
 column-sizing behavior. Double-click that edge (or double-tap on touch screens)
 to restore its initial width. Header clicks still sort; resize gestures do not.

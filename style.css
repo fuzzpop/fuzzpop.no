@@ -121,7 +121,7 @@ address { font-style: normal; }
 .top-line {
   margin: 16px 0;
 }
-.release-summary { align-items: center; background: var(--black); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin: 16px 10px; }
+.release-summary { align-items: center; background: var(--black); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin: 16px 0; padding: 8px 10px; }
 .page-summary { margin: 0; }
 .view-links, .release-navigation { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .view-links a[aria-current] .icons { fill: var(--color1); }
