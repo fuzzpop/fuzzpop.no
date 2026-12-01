@@ -110,6 +110,7 @@ if (($argv[1] ?? '') === '--http') {
         check(str_contains($artistsPage, 'href="' . $url . '"'), 'Link to artist page: ' . $artist['name']);
         [$status, $artistHtml] = response($url);
         check($status === 200, 'Artist page status: ' . $artist['name']);
+        check(str_contains($artistHtml, 'id="artist-heading"'), 'Independent artist swipe heading');
         check(str_contains($artistHtml, 'id="artist-swipe-pages"'), 'Artist swipe navigation');
         foreach ($artists as $swipeArtist) {
             check(str_contains($artistHtml, 'href="' . artistPageUrl($swipeArtist) . '"'), 'Artist swipe destination');

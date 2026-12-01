@@ -1,40 +1,7 @@
 'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-  const header = document.querySelector('.top-heading');
-  if (!header) return;
-
-  const artistLinks = Array.from(document.querySelectorAll('#artist-swipe-pages a[href]'));
-  const artistMode = artistLinks.length > 1;
-  const links = artistMode ? artistLinks : Array.from(document.querySelectorAll('#toc a[href]'));
-  const home = header.querySelector('.heading a[href="/"]');
-  if (!artistMode && home && !links.some(link => new URL(link.href).pathname === '/')) links.unshift(home);
-  if (links.length < 2) return;
-
-  const normalize = path => path.replace(/\/index(?:\.php)?\/?$/, '/').replace(/\.php$/, '').replace(/\/$/, '') || '/';
-  const aliases = {
-    '/event': '/events',
-    '/event-entry': '/events',
-    '/release': '/releases',
-    '/releases_details': '/releases',
-    '/releases_grid': '/releases',
-    '/disco': '/releases',
-    '/disco_details': '/releases',
-    '/disco_grid': '/releases',
-    '/disco_table': '/releases'
-  };
-  const path = normalize(window.location.pathname);
-  const currentPath = aliases[path] || path;
-  const selected = links.findIndex(link => link.hasAttribute('aria-current'));
-  const current = selected >= 0 ? selected : links.findIndex(link => {
-    const url = new URL(link.href);
-    if (normalize(url.pathname) !== currentPath) return false;
-    for (const [key, value] of url.searchParams) {
-      if (new URLSearchParams(window.location.search).get(key) !== value) return false;
-    }
-    return !url.search && (currentPath !== '/' || !new URLSearchParams(window.location.search).has('brand')) || !!url.search;
-  });
-  if (current < 0) return;
+function setupHeaderSwipe(header, links, current) {
+  if (!header || links.length < 2 || current < 0) return;
 
   let startX = null;
   let startY = null;
@@ -104,4 +71,43 @@ document.addEventListener('DOMContentLoaded', () => {
   for (const name of ['pointercancel', 'lostpointercapture']) {
     header.addEventListener(name, event => { if (event.pointerId === pointerId) reset(); });
   }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('.top-heading');
+  if (header) {
+    const links = Array.from(document.querySelectorAll('#toc a[href]'));
+    const home = header.querySelector('.heading a[href="/"]');
+    if (home && !links.some(link => new URL(link.href).pathname === '/')) links.unshift(home);
+
+    const normalize = path => path.replace(/\/index(?:\.php)?\/?$/, '/').replace(/\.php$/, '').replace(/\/$/, '') || '/';
+    const aliases = {
+      '/event': '/events',
+      '/event-entry': '/events',
+      '/release': '/releases',
+      '/releases_details': '/releases',
+      '/releases_grid': '/releases',
+      '/disco': '/releases',
+      '/disco_details': '/releases',
+      '/disco_grid': '/releases',
+      '/disco_table': '/releases'
+    };
+    const path = normalize(window.location.pathname);
+    const currentPath = aliases[path] || path;
+    const selected = links.findIndex(link => link.hasAttribute('aria-current'));
+    const current = selected >= 0 ? selected : links.findIndex(link => {
+      const url = new URL(link.href);
+      if (normalize(url.pathname) !== currentPath) return false;
+      for (const [key, value] of url.searchParams) {
+        if (new URLSearchParams(window.location.search).get(key) !== value) return false;
+      }
+      return !url.search && (currentPath !== '/' || !new URLSearchParams(window.location.search).has('brand')) || !!url.search;
+    });
+
+    setupHeaderSwipe(header, links, current);
+  }
+  const artistHeader = document.querySelector('#artist-heading');
+  const artistLinks = Array.from(document.querySelectorAll('#artist-swipe-pages a[href]'));
+  const currentArtist = artistLinks.findIndex(link => link.hasAttribute('aria-current'));
+  setupHeaderSwipe(artistHeader, artistLinks, currentArtist);
 });
