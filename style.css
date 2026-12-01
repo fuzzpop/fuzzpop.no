@@ -116,7 +116,7 @@ main > :first-child { margin-top: 0; }
 .colored { background: var(--grey1); }
 main, footer { margin: 0 auto; max-width: var(--maxwidth); min-width: 0; }
 .standard { margin: 16px auto; }
-.prose { overflow-wrap: anywhere; padding: 16px; }
+.prose { overflow-wrap: anywhere; padding: var(--text-panel-padding); }
 address { font-style: normal; }
 .top-line {
   margin: 16px 0;
@@ -210,14 +210,14 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 .footer-branding { margin-top: 16px; }
 .footer-logo { display: inline-block; margin-top: 16px; max-width: 100%; }
 .footer-logo img { display: block; height: 32px; max-width: 100%; width: auto; }
-.home-feature { padding: 32px 16px; }
+.home-feature { padding: var(--text-panel-padding); }
 .artist-grid, .release-grid {
   display: grid;
   gap: 16px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   margin: 16px auto;
 }
-.artist-card { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 16px; }
+.artist-card { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--text-panel-padding); }
 .artist-logo { display: block; margin: 24px auto; max-width: 100%; width: fit-content; }
 .artist-logo img { display: block; height: auto; max-height: 160px; max-width: 100%; width: auto; }
 .artist-links { align-items: center; display: flex; flex-direction: column; gap: 12px; }
@@ -226,7 +226,7 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 .release-cover { display: block; margin: 16px auto; max-width: 100%; width: fit-content; }
 .release-cover picture { display: block; }
 .release-cover img, .full { display: block; height: auto; margin: 0 auto; max-width: 100%; }
-.entry-text { overflow-wrap: anywhere; padding: 16px; }
+.entry-text { overflow-wrap: anywhere; padding: var(--text-panel-padding); }
 .entry-text p:last-child { margin-bottom: 0; }
 .entry-metadata-icon { display: inline-block; fill: var(--white); height: 16px; margin-right: 6px; vertical-align: 0.03em; width: 16px; }
 .release-details { grid-template-columns: minmax(0, 1fr); }
