@@ -225,6 +225,7 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 .artist-logo img[src^="/img/silentlab.svg"] { width: 100%; }
 .artist-links { align-items: center; display: flex; flex-direction: column; gap: 12px; }
 .artist-link { align-items: center; display: inline-flex; gap: 8px; }
+#artist-heading + .artist-card .artist-link .icons { width: 16px; height: 16px; }
 .release-card { min-width: 0; }
 .release-cover { display: block; margin: 16px auto; max-width: 100%; width: fit-content; }
 .release-cover picture { display: block; }

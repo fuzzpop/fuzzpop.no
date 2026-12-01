@@ -30,17 +30,16 @@ if ($artist === null) {
     <?php endif; ?>
     <div class="artist-links">
       <?php if (!empty($artist['url'])): ?>
-      <a href="<?php echo escapeHtml($artist['url']); ?>">Website</a>
+      <a class="artist-link" href="<?php echo escapeHtml($artist['url']); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#world"></use></svg>Website</a>
       <?php endif; ?>
       <?php if (!empty($artist['soundcloud'])): ?>
       <a class="artist-link" href="<?php echo escapeHtml($artist['soundcloud']); ?>" title="SoundCloud"><svg class="icons" aria-hidden="true"><use href="/icons.svg#soundcloud"></use></svg>SoundCloud</a>
       <?php endif; ?>
       <?php if ($releaseCount > 0): ?>
-      <a href="/releases?artist=<?php echo rawurlencode($artist['name']); ?>"><?php echo $releaseCount; ?> <?php echo $releaseCount === 1 ? 'release' : 'releases'; ?></a>
+      <a class="artist-link" href="/releases?artist=<?php echo rawurlencode($artist['name']); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#lp"></use></svg><?php echo $releaseCount; ?> <?php echo $releaseCount === 1 ? 'release' : 'releases'; ?></a>
       <?php else: ?>
       <span>No releases yet.</span>
       <?php endif; ?>
-      <a href="/artists">All artists</a>
     </div>
   </article>
   <?php endif; ?>
