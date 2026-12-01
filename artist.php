@@ -20,9 +20,6 @@ if ($artist === null) {
 </head>
 <body>
   <?php require __DIR__ . '/toc.php'; ?>
-  <?php if ($artist !== null): ?>
-  <div hidden id="artist-swipe-pages"><?php foreach ($artistSwipeUrls as $url): ?><a href="<?php echo escapeHtml($url); ?>"<?php if ($url === artistPageUrl($artist)): ?> aria-current="page"<?php endif; ?>></a><?php endforeach; ?></div>
-  <?php endif; ?>
   <?php if ($artist === null): ?>
   <section class="standard colored prose"><h1>Artist not found</h1><p><a href="/artists">Show artists</a></p></section>
   <?php else: ?>
@@ -46,6 +43,9 @@ if ($artist === null) {
       <a href="/artists">All artists</a>
     </div>
   </article>
+  <?php endif; ?>
+  <?php if ($artist !== null): ?>
+  <div hidden id="artist-swipe-pages"><?php foreach ($artistSwipeUrls as $url): ?><a href="<?php echo escapeHtml($url); ?>"<?php if ($url === artistPageUrl($artist)): ?> aria-current="page"<?php endif; ?>></a><?php endforeach; ?></div>
   <?php endif; ?>
   <?php require __DIR__ . '/footer.php'; ?>
 </body>
