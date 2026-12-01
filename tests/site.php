@@ -159,7 +159,7 @@ if (($argv[1] ?? '') === '--http') {
             check($location === $expectedLocation || $location === $base . $expectedLocation, "Preserve redirect query: $page$suffix");
         }
     }
-    foreach (['/release?a=missing', '/disco?a[]=bad', '/missing-fuzz-pop-page'] as $path) {
+    foreach (['/release?a=missing', '/release?a[]=bad', '/missing-fuzz-pop-page'] as $path) {
         check(response($path)[0] === 404, "Expected HTTP 404: $path");
     }
     foreach (['/functions.php', '/releases_toc.php', '/data/artists.json', '/tests/site.php'] as $path) {
