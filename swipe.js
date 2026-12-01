@@ -4,9 +4,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('.top-heading');
   if (!header) return;
 
-  const links = Array.from(document.querySelectorAll('#toc a[href]'));
+  const artistLinks = Array.from(document.querySelectorAll('#artist-swipe-pages a[href]'));
+  const artistMode = artistLinks.length > 1;
+  const links = artistMode ? artistLinks : Array.from(document.querySelectorAll('#toc a[href]'));
   const home = header.querySelector('.heading a[href="/"]');
-  if (home && !links.some(link => new URL(link.href).pathname === '/')) links.unshift(home);
+  if (!artistMode && home && !links.some(link => new URL(link.href).pathname === '/')) links.unshift(home);
   if (links.length < 2) return;
 
   const normalize = path => path.replace(/\/index(?:\.php)?\/?$/, '/').replace(/\.php$/, '').replace(/\/$/, '') || '/';
