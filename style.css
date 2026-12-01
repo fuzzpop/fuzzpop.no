@@ -220,6 +220,9 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 .artist-card { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--text-panel-padding); }
 .artist-logo { display: block; margin: 24px auto; max-width: 100%; width: fit-content; }
 .artist-logo img { display: block; height: auto; max-height: 160px; max-width: 100%; width: auto; }
+/* Give viewBox-only artist SVGs a definite layout width. */
+.artist-logo:has(img[src^="/img/silentlab.svg"]) { width: 353.2554px; }
+.artist-logo img[src^="/img/silentlab.svg"] { width: 100%; }
 .artist-links { align-items: center; display: flex; flex-direction: column; gap: 12px; }
 .artist-link { align-items: center; display: inline-flex; gap: 8px; }
 .release-card { min-width: 0; }
