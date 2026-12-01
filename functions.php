@@ -40,6 +40,18 @@ function artistPageUrl(array $artist): string
     return '/artist?a=' . rawurlencode($artist['slug']);
 }
 
+function artistNameLink(string $name): string
+{
+    static $artistsByName = null;
+    $artistsByName ??= array_column(loadArtists(), null, 'name');
+    $label = escapeHtml($name);
+    if (!isset($artistsByName[$name])) {
+        return $label;
+    }
+    $url = escapeHtml(artistPageUrl($artistsByName[$name]));
+    return '<a href="' . $url . '">' . $label . '</a>';
+}
+
 function findArtist(string $slug): ?array
 {
     foreach (loadArtists() as $artist) {

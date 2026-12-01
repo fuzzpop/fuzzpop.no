@@ -32,7 +32,7 @@ if ($release === null) {
   <article class="release-page colored">
     <div class="entry-text">
       <h1><?php echo escapeHtml($release['title']); ?></h1>
-      <p><?php if ($release['artistUrl'] !== ''): ?><a href="<?php echo escapeHtml($release['artistUrl']); ?>"><?php endif; ?><?php echo escapeHtml($release['artist']); ?><?php if ($release['artistUrl'] !== ''): ?></a><?php endif; ?></p>
+      <p><?php echo artistNameLink($release['artist']); ?></p>
     </div>
     <?php if ($release['spotify'] !== ''): ?><a class="release-cover" href="<?php echo escapeHtml($release['spotify']); ?>" title="Spotify"><?php endif; ?>
     <img class="full" src="<?php echo escapeHtml($release['cover']); ?>" alt="<?php echo escapeHtml($release['title']); ?>">

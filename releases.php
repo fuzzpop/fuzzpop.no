@@ -34,7 +34,7 @@ if ($releaseView === 'details') {
   <?php else: ?>
   <?php require __DIR__ . '/releases_toc.php'; ?>
   <div class="release-summary">
-    <p class="page-summary"><?php echo count($releases); ?> releases<?php if ($artistFilter !== ''): ?> by <?php echo escapeHtml($artistFilter); ?>. <a href="/releases">Show all releases</a><?php endif; ?></p>
+    <p class="page-summary"><?php echo count($releases); ?> releases<?php if ($artistFilter !== ''): ?> by <?php echo artistNameLink($artistFilter); ?>. <a href="/releases">Show all releases</a><?php endif; ?></p>
     <nav class="view-links" aria-label="Release views">
       <?php foreach (['grid' => 'Grid', 'details' => 'Details', 'table' => 'Table'] as $view => $label):
           $query = ['view' => $view];
@@ -56,7 +56,7 @@ if ($releaseView === 'details') {
       <?php foreach ($releases as $release): ?>
       <tr>
         <td><a href="/disco?a=<?php echo escapeHtml($release['slug']); ?>"><img class="table-cover" src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></a></td>
-        <td><?php echo escapeHtml($release['artist']); ?></td>
+        <td><?php echo artistNameLink($release['artist']); ?></td>
         <td><a href="/disco?a=<?php echo escapeHtml($release['slug']); ?>"><?php echo escapeHtml($release['title']); ?></a></td>
         <td><?php echo escapeHtml($release['catalogue']); ?></td>
         <td><?php echo escapeHtml($release['format']); ?></td>
@@ -74,7 +74,7 @@ if ($releaseView === 'details') {
       <a class="release-cover" href="/disco?a=<?php echo escapeHtml($release['slug']); ?>"><picture><source media="(max-width: 799px)" srcset="<?php echo escapeHtml($release['cover']); ?>"><img src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></picture></a>
       <div class="entry-text">
         <h2><a href="/disco?a=<?php echo escapeHtml($release['slug']); ?>"><?php echo escapeHtml($release['title']); ?></a></h2>
-        <p><?php if ($release['artistUrl'] !== ''): ?><a href="<?php echo escapeHtml($release['artistUrl']); ?>"><?php endif; ?><?php echo escapeHtml($release['artist']); ?><?php if ($release['artistUrl'] !== ''): ?></a><?php endif; ?></p>
+        <p><?php echo artistNameLink($release['artist']); ?></p>
         <?php if ($releaseView === 'details'): ?>
         <dl>
           <?php foreach (['catalogue' => ['Catalogue number', 'hash'], 'format' => ['Format', 'tag'], 'duration' => ['Duration', 'clock'], 'date' => ['Release date', 'calendar']] as $field => [$label, $icon]): if ($release[$field] === '') { continue; } ?>
