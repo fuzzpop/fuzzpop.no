@@ -42,8 +42,7 @@ Existing release and tracklist text files remain authoritative and are read by
 and address information from the original homepage now appear on About.
 The Epileptic Passion logo uses outlined Edwardian Script ITC lettering,
 matching the Meant To Be Shared cover. It is not linked because the artist
-record has no verified website. The Silentlab Artists logo uses an SVG path
-wordmark traced from the original artwork.
+record has no verified website. The Silentlab Artists logo uses the original SVG artwork from silentlab.net.
 Arctica / Antarctica has an interim white-only SVG based on the provided logo.
 Replace it with the original vector artwork when available.
 
