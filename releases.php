@@ -55,9 +55,9 @@ if ($releaseView === 'details') {
       <tbody>
       <?php foreach ($releases as $release): ?>
       <tr>
-        <td><a href="/disco?a=<?php echo escapeHtml($release['slug']); ?>"><img class="table-cover" src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></a></td>
+        <td><a href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><img class="table-cover" src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></a></td>
         <td><?php echo artistNameLink($release['artist']); ?></td>
-        <td><a href="/disco?a=<?php echo escapeHtml($release['slug']); ?>"><?php echo escapeHtml($release['title']); ?></a></td>
+        <td><a href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><?php echo escapeHtml($release['title']); ?></a></td>
         <td><?php echo escapeHtml($release['catalogue']); ?></td>
         <td><?php echo escapeHtml($release['format']); ?></td>
         <td><?php echo escapeHtml($release['date']); ?></td>
@@ -71,9 +71,9 @@ if ($releaseView === 'details') {
   <div class="release-grid<?php if ($releaseView === 'details'): ?> release-details<?php endif; ?>">
     <?php foreach ($releases as $release): ?>
     <article class="release-card colored">
-      <a class="release-cover" href="/disco?a=<?php echo escapeHtml($release['slug']); ?>"><picture><source media="(max-width: 799px)" srcset="<?php echo escapeHtml($release['cover']); ?>"><img src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></picture></a>
+      <a class="release-cover" href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><picture><source media="(max-width: 799px)" srcset="<?php echo escapeHtml($release['cover']); ?>"><img src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></picture></a>
       <div class="entry-text">
-        <h2><a href="/disco?a=<?php echo escapeHtml($release['slug']); ?>"><?php echo escapeHtml($release['title']); ?></a></h2>
+        <h2><a href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><?php echo escapeHtml($release['title']); ?></a></h2>
         <p><?php echo artistNameLink($release['artist']); ?></p>
         <?php if ($releaseView === 'details'): ?>
         <dl>

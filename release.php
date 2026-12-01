@@ -9,6 +9,7 @@ if ($release === null) {
 } else {
     $pageTitle = $release['artist'] . ' - ' . $release['title'];
     $slugs = array_keys($releases);
+    $canonicalUrl = 'https://fuzzpop.no/release?a=' . rawurlencode($slug);
     $index = array_search($slug, $slugs, true);
     $previous = $slugs[($index - 1 + count($slugs)) % count($slugs)];
     $next = $slugs[($index + 1) % count($slugs)];
@@ -24,14 +25,14 @@ if ($release === null) {
   <?php if ($release === null): ?>
   <section class="standard colored prose"><h1>Release not found</h1><p><a href="/releases">Show releases</a></p></section>
   <?php else: ?>
-  <?php require __DIR__ . '/releases_toc.php'; ?>
-  <nav class="release-navigation" aria-label="Browse releases">
-    <a href="/disco?a=<?php echo escapeHtml($previous); ?>" title="Previous release" aria-label="Previous release"><svg class="icons" aria-hidden="true"><use href="/icons.svg#skip_left"></use></svg></a>
-    <a href="/disco?a=<?php echo escapeHtml($next); ?>" title="Next release" aria-label="Next release"><svg class="icons" aria-hidden="true"><use href="/icons.svg#skip_right"></use></svg></a>
+  <nav class="top-line" id="release-heading" aria-label="Browse releases">
+    <a href="/release?a=<?php echo escapeHtml($previous); ?>" title="Previous release" aria-label="Previous release"><svg class="icons" aria-hidden="true"><use href="/icons.svg#skip_left"></use></svg></a>
+    <h1><?php echo escapeHtml($release['title']); ?></h1>
+    <a href="/release?a=<?php echo escapeHtml($next); ?>" title="Next release" aria-label="Next release"><svg class="icons" aria-hidden="true"><use href="/icons.svg#skip_right"></use></svg></a>
   </nav>
+  <div hidden id="release-swipe-pages"><?php foreach ($slugs as $releaseSlug): ?><a href="/release?a=<?php echo rawurlencode($releaseSlug); ?>"<?php if ($releaseSlug === $slug): ?> aria-current="page"<?php endif; ?>></a><?php endforeach; ?></div>
   <article class="release-page colored">
     <div class="entry-text">
-      <h1><?php echo escapeHtml($release['title']); ?></h1>
       <p><?php echo artistNameLink($release['artist']); ?></p>
     </div>
     <?php if ($release['spotify'] !== ''): ?><a class="release-cover" href="<?php echo escapeHtml($release['spotify']); ?>" title="Spotify"><?php endif; ?>

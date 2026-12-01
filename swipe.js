@@ -111,4 +111,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const artistLinks = Array.from(document.querySelectorAll('#artist-swipe-pages a[href]'));
   const currentArtist = artistLinks.findIndex(link => link.hasAttribute('aria-current'));
   setupHeaderSwipe(artistHeader, artistLinks, currentArtist);
+  const releaseHeader = document.querySelector('#release-heading');
+  const releaseLinks = Array.from(document.querySelectorAll('#release-swipe-pages a[href]'));
+  const currentRelease = releaseLinks.findIndex(link => link.hasAttribute('aria-current'));
+  setupHeaderSwipe(releaseHeader, releaseLinks, currentRelease);
 });

@@ -12,10 +12,11 @@ RewriteCond %{HTTP_HOST} ^www\.fuzzpop\.no$
 RewriteRule ^(.*)$ "https\:\/\/fuzzpop\.no\/$1" [R=301,L]
 Options -MultiViews
 DirectorySlash Off
+RewriteRule ^disco(?:\.php|/)?$ /release [R=301,L]
 RewriteCond %{THE_REQUEST} "\s/+index\.php[?\s]" [NC]
 RewriteRule ^index\.php$ / [R=301,L]
-RewriteCond %{THE_REQUEST} "\s/+(releases|artists|artist|about|disco|disco_grid|disco_table|disco_details|updates)\.php[?\s]" [NC]
-RewriteRule ^(releases|artists|artist|about|disco|disco_grid|disco_table|disco_details|updates)\.php$ /$1 [R=301,L]
-RewriteRule ^(releases|artists|artist|about|disco|disco_grid|disco_table|disco_details|updates)/$ /$1 [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+(releases|artists|artist|about|release|disco_grid|disco_table|disco_details|updates)\.php[?\s]" [NC]
+RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_details|updates)\.php$ /$1 [R=301,L]
+RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_details|updates)/$ /$1 [R=301,L]
 RewriteCond %{DOCUMENT_ROOT}/$1.php -f
-RewriteRule ^(releases|artists|artist|about|disco|disco_grid|disco_table|disco_details|updates)$ $1.php [END]
+RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_details|updates)$ $1.php [END]

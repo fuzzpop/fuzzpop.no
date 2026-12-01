@@ -90,8 +90,14 @@ if (($argv[1] ?? '') === '--http') {
         }
     }
     foreach ($releases as $slug => $release) {
-        [$status, $html] = response('/disco?a=' . rawurlencode($slug));
+        [$status, $html] = response('/release?a=' . rawurlencode($slug));
         check($status === 200, "Release failed: $slug");
+        check(str_contains($html, 'id="release-heading"') && str_contains($html, 'id="release-swipe-pages"'), "Independent release swipe: $slug");
+        check(str_contains($html, 'href="/release?a=' . rawurlencode($slug) . '" aria-current="page"'), "Current release swipe destination: $slug");
+        foreach (['/disco', '/disco.php', '/disco/'] as $legacy) {
+            [$legacyStatus, , $legacyHeaders] = response($legacy . '?a=' . rawurlencode($slug));
+            check($legacyStatus === 301 && (bool) preg_grep('~^Location: (?:https?://[^/]+)?/release\?a=' . preg_quote(rawurlencode($slug), '~') . '$~i', $legacyHeaders), "Legacy release redirect: $legacy");
+        }
         check(!preg_match('~(?:Warning|Fatal error|Deprecated):~', $html), "Release diagnostics: $slug");
         check(str_contains($html, escapeHtml($release['title'])), "Missing release title: $slug");
         foreach (['catalogue' => ['Catalogue number', 'hash'], 'format' => ['Format', 'tag'], 'description' => ['Description', 'text'], 'tracks' => ['Tracks', 'hash'], 'duration' => ['Duration', 'clock'], 'date' => ['Release date', 'calendar']] as $field => [$label, $icon]) {
@@ -143,7 +149,7 @@ if (($argv[1] ?? '') === '--http') {
     check($status === 200 && str_contains($logo, '<svg ') && str_contains($logo, 'fill="#fff"'), 'Serve the white Epileptic Passion SVG');
     [$status, $logo] = response('/img/silentlab.svg');
     check($status === 200 && str_contains($logo, '<path fill="#fff"') && str_contains($logo, 'fill-rule="evenodd"') && !str_contains($logo, 'data:image/'), 'Serve the vector white Silentlab SVG');
-    foreach (['releases', 'artists', 'artist', 'about', 'disco', 'disco_grid', 'disco_table', 'disco_details'] as $page) {
+    foreach (['releases', 'artists', 'artist', 'about', 'release', 'disco_grid', 'disco_table', 'disco_details'] as $page) {
         foreach (['.php', '/'] as $suffix) {
             [$status, , $headers] = response("/$page$suffix?keep=1%202");
             check($status === 301, "Permanent redirect: $page$suffix");
@@ -153,7 +159,7 @@ if (($argv[1] ?? '') === '--http') {
             check($location === $expectedLocation || $location === $base . $expectedLocation, "Preserve redirect query: $page$suffix");
         }
     }
-    foreach (['/disco?a=missing', '/disco?a[]=bad', '/missing-fuzz-pop-page'] as $path) {
+    foreach (['/release?a=missing', '/disco?a[]=bad', '/missing-fuzz-pop-page'] as $path) {
         check(response($path)[0] === 404, "Expected HTTP 404: $path");
     }
     foreach (['/functions.php', '/releases_toc.php', '/data/artists.json', '/tests/site.php'] as $path) {
