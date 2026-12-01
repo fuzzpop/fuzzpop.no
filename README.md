@@ -35,14 +35,13 @@ return HTTP 404 and invalid view parameters return HTTP 400. PHP includes are
 not extensionless public routes.
 
 Artist records live in `data/artists.json`. Artists can be listed before they
-have a Fuzz Pop release. Artist logos link to their website when one is known.
+have a Fuzz Pop release. Artist logos link to individual artist pages at `/artist?a=SLUG`, using stable lowercase underscore-separated slugs in the artist records. Each page shows the logo, available website and SoundCloud links, and a release count linking to the existing filtered Releases page. Unknown artists return HTTP 404.
 Arctica / Antarctica also links to its SoundCloud set.
 Existing release and tracklist text files remain authoritative and are read by
 `functions.php`; the public release pages share that reader. Label registration
 and address information from the original homepage now appear on About.
 The Epileptic Passion logo uses outlined Edwardian Script ITC lettering,
-matching the Meant To Be Shared cover. It is not linked because the artist
-record has no verified website. The Silentlab Artists logo uses the original SVG artwork from silentlab.net.
+matching the Meant To Be Shared cover. Its artist page has no external website link because the record has no verified website. The Silentlab Artists logo uses the original SVG artwork from silentlab.net.
 Arctica / Antarctica has an interim white-only SVG based on the provided logo.
 Replace it with the original vector artwork when available.
 

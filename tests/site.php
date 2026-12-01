@@ -105,25 +105,39 @@ if (($argv[1] ?? '') === '--http') {
         check(substr_count($html, '<article class="release-card') === count(array_filter($releases, fn($release) => $release['artist'] === $artist['name'])), 'Artist filter mismatch');
     }
     [, $artistsPage] = response('/artists');
+    foreach ($artists as $artist) {
+        $url = artistPageUrl($artist);
+        check(str_contains($artistsPage, 'href="' . $url . '"'), 'Link to artist page: ' . $artist['name']);
+        [$status, $artistHtml] = response($url);
+        check($status === 200, 'Artist page status: ' . $artist['name']);
+        check(str_contains($artistHtml, escapeHtml($artist['name'])), 'Artist page name');
+        if ($artist['url'] !== null) {
+            check(str_contains($artistHtml, 'href="' . escapeHtml($artist['url']) . '"'), 'Artist website link');
+        }
+        $count = count(array_filter($releases, fn($release) => $release['artist'] === $artist['name']));
+        if ($count > 0) {
+            check(str_contains($artistHtml, 'href="/releases?artist=' . rawurlencode($artist['name']) . '"'), 'Filtered releases link');
+        } else {
+            check(str_contains($artistHtml, 'No releases yet.'), 'Artist without releases');
+        }
+    }
+    check(response('/artist?a=unknown')[0] === 404, 'Unknown artist returns 404');
+    check(response('/artist?a[]=bad')[0] === 404, 'Invalid artist returns 404');
     check(!preg_match('~<h2\b~', $artistsPage), 'Do not render artist names as text headings');
-    check((bool) preg_match('~<a class="artist-logo"[^>]*href="https://arcticaantarctica\.com"[^>]*><img src="/img/arctica_antarctica\.svg\?v=\d+" alt="Arctica / Antarctica">~', $artistsPage), 'Link the A/A vector logo to its website');
     check((bool) preg_match('~<a class="artist-link" href="https://soundcloud\.com/mc-peko/sets/arctica-antarctica" title="SoundCloud"><svg class="icons" aria-hidden="true"><use href="/icons\.svg#soundcloud"></use></svg>SoundCloud</a>~', $artistsPage), 'Link A/A to its SoundCloud set');
     check(!str_contains($artistsPage, '<a href="/releases?artist=Arctica%20%2F%20Antarctica">Releases</a>'), 'Do not show an empty A/A releases link');
     [$status, $logo] = response('/img/arctica_antarctica.svg');
     check($status === 200 && str_contains($logo, '<svg ') && str_contains($logo, 'fill="#fff"') && !str_contains($logo, '<image') && !str_contains($logo, 'gradient'), 'Serve the white transparent A/A vector logo');
     check(str_contains($logo, 'a342 342 0 1 1 0 684') && str_contains($logo, 'M231 127Q384 212 541 127'), 'Fill the logo ring and both polar regions');
     check(str_contains($logo, 'rotate(180 384 384)') && str_contains($logo, 'M141 279h47l18 48h84l17-48h44'), 'Invert the first A and upper wordmark');
-    check((bool) preg_match('~<a class="artist-logo"[^>]*href="https://peko\.net"[^>]*><img src="/img/mc_peko\.svg\?v=\d+" alt="MC Peko">~', $artistsPage), 'Render the linked MC Peko vector logo');
-    check((bool) preg_match('~<a class="artist-logo"[^>]*href="https://silentlab\.net"[^>]*><img src="/img/silentlab\.svg\?v=\d+" alt="Silentlab">~', $artistsPage), 'Link the Silentlab logo to its website');
     [$status, $logo] = response('/img/mc_peko.svg');
     check($status === 200 && str_contains($logo, 'viewBox="0 0 637.9865 120.2752"') && str_contains($logo, 'fill: #fff'), 'Serve the supplied MC Peko landscape SVG');
-    check((bool) preg_match('~<div class="artist-logo"><img src="/img/epileptic_passion\.svg\?v=\d+" alt=""></div>~', $artistsPage), 'Render the Epileptic Passion logo without a link');
     check((bool) preg_match('~<a class="artist-logo"[^>]*><img src="/img/silentlab\.svg\?v=\d+" alt="Silentlab">~', $artistsPage), 'Render the white Silentlab logo');
     [$status, $logo] = response('/img/epileptic_passion.svg');
     check($status === 200 && str_contains($logo, '<svg ') && str_contains($logo, 'fill="#fff"'), 'Serve the white Epileptic Passion SVG');
     [$status, $logo] = response('/img/silentlab.svg');
     check($status === 200 && str_contains($logo, '<path fill="#fff"') && str_contains($logo, 'fill-rule="evenodd"') && !str_contains($logo, 'data:image/'), 'Serve the vector white Silentlab SVG');
-    foreach (['releases', 'artists', 'about', 'disco', 'disco_grid', 'disco_table', 'disco_details'] as $page) {
+    foreach (['releases', 'artists', 'artist', 'about', 'disco', 'disco_grid', 'disco_table', 'disco_details'] as $page) {
         foreach (['.php', '/'] as $suffix) {
             [$status, , $headers] = response("/$page$suffix?keep=1%202");
             check($status === 301, "Permanent redirect: $page$suffix");

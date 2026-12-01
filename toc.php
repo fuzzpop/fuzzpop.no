@@ -8,6 +8,7 @@
         <?php
         $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
         $currentSection = str_starts_with($currentPath, '/disco') ? '/releases' : preg_replace('~\.php$~', '', $currentPath);
+        if ($currentSection === '/artist') { $currentSection = '/artists'; }
         foreach ([
             ['/', 'Home', 'home'],
             ['/releases', 'Releases', 'lp'],

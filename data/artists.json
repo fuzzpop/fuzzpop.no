@@ -1,22 +1,26 @@
 [
   {
     "name": "Arctica / Antarctica",
+    "slug": "arctica_antarctica",
     "url": "https://arcticaantarctica.com",
     "soundcloud": "https://soundcloud.com/mc-peko/sets/arctica-antarctica",
     "image": "/img/arctica_antarctica.svg"
   },
   {
     "name": "Epileptic Passion",
+    "slug": "epileptic_passion",
     "url": null,
     "image": "/img/epileptic_passion.svg"
   },
   {
     "name": "MC Peko",
+    "slug": "mc_peko",
     "url": "https://peko.net",
     "image": "/img/mc_peko.svg"
   },
   {
     "name": "Silentlab",
+    "slug": "silentlab",
     "url": "https://silentlab.net",
     "image": "/img/silentlab.svg"
   }

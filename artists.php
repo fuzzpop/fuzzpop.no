@@ -18,11 +18,9 @@ $pageTitle = 'Artists';
     <?php $logoUrl = $artist['image'] === null ? null : $artist['image'] . '?v=' . filemtime(__DIR__ . $artist['image']); ?>
     <article class="artist-card colored">
       <?php if ($artist['image'] !== null): ?>
-      <?php if ($artist['url'] !== null): ?>
-      <a class="artist-logo" href="<?php echo escapeHtml($artist['url']); ?>" title="<?php echo escapeHtml($artist['name']); ?>"><img src="<?php echo escapeHtml($logoUrl); ?>" alt="<?php echo escapeHtml($artist['name']); ?>"></a>
+      <a class="artist-logo" href="<?php echo escapeHtml(artistPageUrl($artist)); ?>" title="<?php echo escapeHtml($artist['name']); ?>"><img src="<?php echo escapeHtml($logoUrl); ?>" alt="<?php echo escapeHtml($artist['name']); ?>"></a>
       <?php else: ?>
-      <div class="artist-logo"><img src="<?php echo escapeHtml($logoUrl); ?>" alt=""></div>
-      <?php endif; ?>
+      <a href="<?php echo escapeHtml(artistPageUrl($artist)); ?>"><?php echo escapeHtml($artist['name']); ?></a>
       <?php endif; ?>
       <div class="artist-links">
         <?php if (!empty($artist['soundcloud'])): ?>

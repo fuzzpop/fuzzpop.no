@@ -34,3 +34,18 @@ function loadReleases(): array
     }
     return $releases;
 }
+
+function artistPageUrl(array $artist): string
+{
+    return '/artist?a=' . rawurlencode($artist['slug']);
+}
+
+function findArtist(string $slug): ?array
+{
+    foreach (loadArtists() as $artist) {
+        if ($artist['slug'] === $slug) {
+            return $artist;
+        }
+    }
+    return null;
+}
