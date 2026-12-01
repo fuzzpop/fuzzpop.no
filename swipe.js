@@ -3,6 +3,8 @@
 function setupHeaderSwipe(header, links, current) {
   if (!header || links.length < 2 || current < 0) return;
 
+  const swipeLockThreshold = 16;
+  const swipeCommitThreshold = 60;
   let startX = null;
   let startY = null;
   let pointerId = null;
@@ -25,27 +27,26 @@ function setupHeaderSwipe(header, links, current) {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     if (pointerId !== null) return;
     if (event.target.closest('#toc, #settings-panel, button, input, textarea, select, [role="button"], .no-swipe')) return;
+    if (event.target.isContentEditable || event.target.closest('canvas, table')) return;
     const link = event.target.closest('a');
     if (link && !link.matches('.heading a')) return;
     pointerId = event.pointerId;
     startX = event.clientX;
     startY = event.clientY;
     suppressClick = false;
+    // Capture immediately, as on Pekosoft. Keep ordinary logo clicks on the link.
+    const captureTarget = link || header;
+    if (typeof captureTarget.setPointerCapture === 'function') {
+      try { captureTarget.setPointerCapture(pointerId); } catch (_) {}
+    }
   });
   header.addEventListener('pointermove', event => {
     if (startX === null || event.pointerId !== pointerId) return;
     const dx = event.clientX - startX;
     const dy = event.clientY - startY;
-    if (!locked && (Math.abs(dx) >= 16 || Math.abs(dy) >= 16)) {
+    if (!locked && (Math.abs(dx) >= swipeLockThreshold || Math.abs(dy) >= swipeLockThreshold)) {
       locked = true;
       horizontal = Math.abs(dx) > Math.abs(dy);
-      if (horizontal && typeof header.setPointerCapture === 'function') {
-        try {
-          header.setPointerCapture(pointerId);
-        } catch (error) {
-          if (error.name !== 'NotFoundError') throw error;
-        }
-      }
     }
     if (horizontal) event.preventDefault();
   });
@@ -53,7 +54,7 @@ function setupHeaderSwipe(header, links, current) {
     if (startX === null || event.pointerId !== pointerId) return;
     const dx = event.clientX - startX;
     const dy = event.clientY - startY;
-    const committed = horizontal && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) >= 64;
+    const committed = horizontal && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) >= swipeCommitThreshold;
     suppressClick = horizontal;
     reset();
     if (committed) {
