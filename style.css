@@ -275,6 +275,7 @@ dt::after { content: ": "; }
 
 @media (max-width: 799px) {
   .release-grid, .artist-grid { grid-template-columns: minmax(0, 1fr); }
+  .artist-card { padding-inline: 16px; }
   .release-details .release-card { display: block; }
   .release-cover, .release-details .release-cover, .release-cover img, .release-page .full { margin: 0; max-width: 100%; width: 100%; }
 }
