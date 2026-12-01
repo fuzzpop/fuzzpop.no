@@ -95,8 +95,8 @@ if (($argv[1] ?? '') === '--http') {
         check(str_contains($html, 'id="release-heading"') && str_contains($html, 'id="release-swipe-pages"'), "Independent release swipe: $slug");
         check(str_contains($html, 'href="/release?a=' . rawurlencode($slug) . '" aria-current="page"'), "Current release swipe destination: $slug");
         foreach (['/disco', '/disco.php', '/disco/'] as $legacy) {
-            [$legacyStatus, , $legacyHeaders] = response($legacy . '?a=' . rawurlencode($slug));
-            check($legacyStatus === 301 && (bool) preg_grep('~^Location: (?:https?://[^/]+)?/release\?a=' . preg_quote(rawurlencode($slug), '~') . '$~i', $legacyHeaders), "Legacy release redirect: $legacy");
+            [$legacyStatus] = response($legacy . '?a=' . rawurlencode($slug));
+            check($legacyStatus === 404, "Removed release route: $legacy");
         }
         check(!preg_match('~(?:Warning|Fatal error|Deprecated):~', $html), "Release diagnostics: $slug");
         check(str_contains($html, escapeHtml($release['title'])), "Missing release title: $slug");

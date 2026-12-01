@@ -88,7 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
       '/release': '/releases',
       '/releases_details': '/releases',
       '/releases_grid': '/releases',
-      '/disco': '/releases',
       '/disco_details': '/releases',
       '/disco_grid': '/releases',
       '/disco_table': '/releases'
