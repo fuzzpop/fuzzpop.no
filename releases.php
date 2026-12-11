@@ -30,10 +30,10 @@ if ($releaseView === 'details') {
 <body>
   <?php require __DIR__ . '/toc.php'; ?>
   <?php if (http_response_code() === 400): ?>
-  <section class="standard colored prose"><h1>Invalid release view</h1><p><a href="/releases">Show releases</a></p></section>
+  <section class="standard colored prose content-frame"><h1>Invalid release view</h1><p><a href="/releases">Show releases</a></p></section>
   <?php else: ?>
   <?php require __DIR__ . '/releases_toc.php'; ?>
-  <div class="release-summary">
+  <div class="release-summary content-frame">
     <p class="page-summary"><?php echo count($releases); ?> releases<?php if ($artistFilter !== ''): ?> by <?php echo artistNameLink($artistFilter); ?>. <a href="/releases">Show all releases</a><?php endif; ?></p>
     <nav class="view-links" aria-label="Release views">
       <?php foreach (['grid' => 'Grid', 'details' => 'Details', 'table' => 'Table'] as $view => $label):
@@ -87,7 +87,7 @@ if ($releaseView === 'details') {
     <?php endforeach; ?>
   </div>
   <?php endif; ?>
-  <?php if ($releases === []): ?><p class="prose">No releases found.</p><?php endif; ?>
+  <?php if ($releases === []): ?><p class="prose content-frame">No releases found.</p><?php endif; ?>
   <?php endif; ?>
   <?php require __DIR__ . '/footer.php'; ?>
 </body>

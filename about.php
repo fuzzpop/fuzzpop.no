@@ -7,7 +7,7 @@
 <body>
   <?php require __DIR__ . '/toc.php'; ?>
   <div class="top-line"><svg class="icons" aria-hidden="true"><use href="/icons.svg#about"></use></svg><h1>About</h1><svg class="icons" aria-hidden="true"><use href="/icons.svg#about"></use></svg></div>
-  <section class="standard colored prose">
+  <section class="standard colored prose content-frame">
     <h2>Fuzz Pop</h2>
     <p>Lofi hip hop, electro, indie and ambient!</p>
     <p>Fuzz Pop is registered at <a href="https://gramo.no">Gramo</a> with the label code FUZ. Our <a href="https://wikipedia.org/wiki/isrc">ISRC</a>s start with NOFUZ. We release music through <a href="https://distrokid.com">DistroKid</a>.</p>

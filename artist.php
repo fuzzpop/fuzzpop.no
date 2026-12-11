@@ -21,7 +21,7 @@ if ($artist === null) {
 <body>
   <?php require __DIR__ . '/toc.php'; ?>
   <?php if ($artist === null): ?>
-  <section class="standard colored prose"><h1>Artist not found</h1><p><a href="/artists">Show artists</a></p></section>
+  <section class="standard colored prose content-frame"><h1>Artist not found</h1><p><a href="/artists">Show artists</a></p></section>
   <?php else: ?>
   <div class="top-line" id="artist-heading"><svg class="icons" aria-hidden="true"><use href="/icons.svg#person"></use></svg><h1><?php echo escapeHtml($artist['name']); ?></h1><svg class="icons" aria-hidden="true"><use href="/icons.svg#person"></use></svg></div>
   <article class="artist-card colored">

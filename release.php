@@ -23,7 +23,7 @@ if ($release === null) {
 <body>
   <?php require __DIR__ . '/toc.php'; ?>
   <?php if ($release === null): ?>
-  <section class="standard colored prose"><h1>Release not found</h1><p><a href="/releases">Show releases</a></p></section>
+  <section class="standard colored prose content-frame"><h1>Release not found</h1><p><a href="/releases">Show releases</a></p></section>
   <?php else: ?>
   <nav class="top-line" id="release-heading" aria-label="Browse releases">
     <a href="/release?a=<?php echo escapeHtml($previous); ?>" title="Previous release" aria-label="Previous release"><svg class="icons" aria-hidden="true"><use href="/icons.svg#skip_left"></use></svg></a>
