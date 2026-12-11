@@ -40,7 +40,7 @@ if ($releaseView === 'list') {
           $query = ['view' => $view];
           if ($artistFilter !== '') { $query['artist'] = $artistFilter; }
       ?>
-      <a href="/releases?<?php echo escapeHtml(http_build_query($query, '', '&', PHP_QUERY_RFC3986)); ?>" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php if (($releaseView ?? '') === $view): ?> aria-current="page"<?php endif; ?>><svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo 'view_' . $view; ?>"></use></svg></a>
+      <a data-view-control href="/releases?<?php echo escapeHtml(http_build_query($query, '', '&', PHP_QUERY_RFC3986)); ?>" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php if (($releaseView ?? '') === $view): ?> aria-current="page"<?php endif; ?>><svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo 'view_' . $view; ?>"></use></svg></a>
       <?php endforeach; ?>
     </nav>
   </div>

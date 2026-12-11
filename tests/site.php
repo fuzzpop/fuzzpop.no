@@ -68,7 +68,7 @@ if (($argv[1] ?? '') === '--http') {
         }
         if ($path === '/releases') {
             check((bool) preg_match('~<div class="release-summary content-frame">\s*<p class="page-summary">.*?</p>\s*<nav class="view-links"~s', $html), 'Release count and view controls share a container');
-            check(substr_count($html, '<nav class="view-links"') === 1 && substr_count($html, '<a href="/releases?view=') === 3, 'Render exactly three release view controls');
+            check(substr_count($html, '<nav class="view-links"') === 1 && substr_count($html, '<a data-view-control href="/releases?view=') === 3, 'Render exactly three release view controls');
         }
         if ($path === '/releases?view=list' || $path === '/releases?view=table') {
             $element = $path === '/releases?view=table' ? 'th' : 'dt';
