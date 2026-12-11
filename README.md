@@ -16,7 +16,7 @@ Palette variables replace page inversion so raster images and bitmap
 backgrounds stay unfiltered; counter-inversion with hue rotation can otherwise
 change saturated artwork. Only monochrome external SVG logos are inverted.
 
-Releases supports `?view=grid` (default), `?view=details` and `?view=table`,
+Releases supports `?view=grid` (default), `?view=list` and `?view=table`,
 plus `?artist=NAME`.
 The count and view controls share a full-content-width black bar with 8px
 vertical and 10px horizontal padding, matching the page heading's spacing.
@@ -29,7 +29,7 @@ the other sites (hash for catalogue numbers and track counts, tag for format,
 text for description, clock for duration, and calendar for release date).
 
 The existing `/disco?a=SLUG`, `/disco_grid`,
-`/disco_table` and `/disco_details` links remain supported. `.htaccess`
+`/disco_table` and `/disco_list` links remain supported. `.htaccess`
 permanently redirects old PHP URLs, preserving query strings. Missing releases
 return HTTP 404 and invalid view parameters return HTTP 400. PHP includes are
 not extensionless public routes.
@@ -55,7 +55,7 @@ and images. Server error logs and certificate-validation files are excluded.
 
 This import preserves the existing website rather than changing its behavior.
 
-On phones, release front covers fill the page width in Grid, Details and
+On phones, release front covers fill the page width in Grid, List and
 individual release pages. Desktop thumbnails and layouts remain unchanged.
 
 ## Deployment

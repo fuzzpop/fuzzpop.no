@@ -234,11 +234,11 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 .entry-text { overflow-wrap: anywhere; padding: var(--text-panel-padding); }
 .entry-text p:last-child { margin-bottom: 0; }
 .entry-metadata-icon { display: inline-block; fill: var(--white); height: 16px; margin-right: 6px; vertical-align: 0.03em; width: 16px; }
-.release-details { grid-template-columns: minmax(0, 1fr); }
-.release-details .release-card { align-items: start; display: flex; gap: 16px; text-align: left; }
-.release-details .release-cover { flex: none; margin: 16px 0 16px 16px; max-width: 40%; width: 240px; }
-.release-details .release-cover img { width: 100%; }
-.release-details .entry-text { min-width: 0; }
+.release-list { grid-template-columns: minmax(0, 1fr); }
+.release-list .release-card { align-items: start; display: flex; gap: 16px; text-align: left; }
+.release-list .release-cover { flex: none; margin: 16px 0 16px 16px; max-width: 40%; width: 240px; }
+.release-list .release-cover img { width: 100%; }
+.release-list .entry-text { min-width: 0; }
 .release-page { margin: 16px auto; max-width: 1024px; }
 .release-page .full { margin: 16px auto; max-width: calc(100% - 32px); }
 dl { margin: 16px 0; }
@@ -278,6 +278,6 @@ dt::after { content: ": "; }
 @media (max-width: 799px) {
   .release-grid, .artist-grid { grid-template-columns: minmax(0, 1fr); }
   .artist-card { padding-inline: 16px; }
-  .release-details .release-card { display: block; }
-  .release-cover, .release-details .release-cover, .release-cover img, .release-page .full { margin: 0; max-width: 100%; width: 100%; }
+  .release-list .release-card { display: block; }
+  .release-cover, .release-list .release-cover, .release-cover img, .release-page .full { margin: 0; max-width: 100%; width: 100%; }
 }

@@ -1,3 +1,3 @@
 <?php
-$releaseView = 'details';
+$releaseView = 'list';
 require __DIR__ . '/releases.php';

@@ -9,9 +9,11 @@ const resetSource = source.match(/function resetSettings\(\) \{[\s\S]*?\n\}/)[0]
 
 test('Reset restores the Releases view and artist filter without changing selected releases or unrelated queries', () => {
   for (const [current, expected] of [
-    ['/releases?view=details&artist=Silentlab', '/releases'],
+    ['/releases?view=list&artist=Silentlab', '/releases'],
     ['/releases?view=table&artist=MC+Peko&source=test#top', '/releases?source=test#top'],
-    ['/disco?a=sundays&view=details', '/disco?a=sundays&view=details'],
+    ['/disco?a=sundays&view=list', '/disco?a=sundays&view=list'],
+    ['/disco_list?source=test#top', '/releases?source=test#top'],
+    ['/disco_table', '/releases'],
     ['/artists?source=test', '/artists?source=test']
   ]) {
     let cleared = false;

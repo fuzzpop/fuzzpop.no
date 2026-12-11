@@ -49,7 +49,7 @@ if (($argv[1] ?? '') === '--http') {
         return [(int) $status[1], $body, $headers];
     }
     $sprite = file_get_contents(__DIR__ . '/../icons.svg');
-    foreach (['/', '/releases', '/releases?view=details', '/releases?view=table', '/artists', '/about', '/disco_grid', '/disco_details', '/disco_table'] as $path) {
+    foreach (['/', '/releases', '/releases?view=list', '/releases?view=table', '/artists', '/about', '/disco_grid', '/disco_list', '/disco_table'] as $path) {
         [$status, $html] = response($path);
         check($status === 200, "Expected HTTP 200: $path");
         check(!preg_match('~(?:Warning|Fatal error|Deprecated):~', $html), "PHP diagnostics on $path");
@@ -70,7 +70,7 @@ if (($argv[1] ?? '') === '--http') {
             check((bool) preg_match('~<div class="release-summary content-frame">\s*<p class="page-summary">.*?</p>\s*<nav class="view-links"~s', $html), 'Release count and view controls share a container');
             check(substr_count($html, '<nav class="view-links"') === 1 && substr_count($html, '<a href="/releases?view=') === 3, 'Render exactly three release view controls');
         }
-        if ($path === '/releases?view=details' || $path === '/releases?view=table') {
+        if ($path === '/releases?view=list' || $path === '/releases?view=table') {
             $element = $path === '/releases?view=table' ? 'th' : 'dt';
             foreach (['Catalogue number' => 'hash', 'Format' => 'tag', 'Release date' => 'calendar'] as $label => $icon) {
                 check(str_contains($html, '<' . $element . '><svg class="entry-metadata-icon" aria-hidden="true"><use href="/icons.svg#' . $icon . '"></use></svg>' . $label . '</' . $element . '>'), "Small metadata icon for $label on $path");
@@ -149,7 +149,7 @@ if (($argv[1] ?? '') === '--http') {
     check($status === 200 && str_contains($logo, '<svg ') && str_contains($logo, 'fill="#fff"'), 'Serve the white Epileptic Passion SVG');
     [$status, $logo] = response('/img/silentlab.svg');
     check($status === 200 && str_contains($logo, '<path fill="#fff"') && str_contains($logo, 'fill-rule="evenodd"') && !str_contains($logo, 'data:image/'), 'Serve the vector white Silentlab SVG');
-    foreach (['releases', 'artists', 'artist', 'about', 'release', 'disco_grid', 'disco_table', 'disco_details'] as $page) {
+    foreach (['releases', 'artists', 'artist', 'about', 'release', 'disco_grid', 'disco_table', 'disco_list'] as $page) {
         foreach (['.php', '/'] as $suffix) {
             [$status, , $headers] = response("/$page$suffix?keep=1%202");
             check($status === 301, "Permanent redirect: $page$suffix");

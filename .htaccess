@@ -15,8 +15,8 @@ DirectorySlash Off
 RewriteRule ^disco(?:\.php|/)?$ - [R=404,L]
 RewriteCond %{THE_REQUEST} "\s/+index\.php[?\s]" [NC]
 RewriteRule ^index\.php$ / [R=301,L]
-RewriteCond %{THE_REQUEST} "\s/+(releases|artists|artist|about|release|disco_grid|disco_table|disco_details|updates)\.php[?\s]" [NC]
-RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_details|updates)\.php$ /$1 [R=301,L]
-RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_details|updates)/$ /$1 [R=301,L]
+RewriteCond %{THE_REQUEST} "\s/+(releases|artists|artist|about|release|disco_grid|disco_table|disco_list|updates)\.php[?\s]" [NC]
+RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_list|updates)\.php$ /$1 [R=301,L]
+RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_list|updates)/$ /$1 [R=301,L]
 RewriteCond %{DOCUMENT_ROOT}/$1.php -f
-RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_details|updates)$ $1.php [END]
+RewriteRule ^(releases|artists|artist|about|release|disco_grid|disco_table|disco_list|updates)$ $1.php [END]

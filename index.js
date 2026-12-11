@@ -113,6 +113,21 @@ function resetSettings() {
       .forEach((key) => localStorage.removeItem?.(key));
   }
 
+  const url = new URL(window.location.href);
+  if (/^\/disco_(grid|list|table)(?:\.php)?\/?$/.test(url.pathname)) {
+    url.pathname = '/releases';
+    url.searchParams.delete('view');
+    url.searchParams.delete('artist');
+    window.location.replace(url.href);
+    return;
+  }
+  if (/^\/releases(?:\.php)?\/?$/.test(url.pathname) && (url.searchParams.has('view') || url.searchParams.has('artist'))) {
+    url.searchParams.delete('view');
+    url.searchParams.delete('artist');
+    window.location.replace(url.href);
+    return;
+  }
+
   if (typeof window.location.reload === 'function') window.location.reload();
   else window.location.replace?.(window.location.href);
 }

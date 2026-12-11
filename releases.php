@@ -2,7 +2,7 @@
 require_once __DIR__ . '/functions.php';
 $releaseView = $releaseView ?? ($_GET['view'] ?? 'grid');
 $artistFilter = $_GET['artist'] ?? '';
-if (!is_string($releaseView) || !in_array($releaseView, ['grid', 'details', 'table'], true) || !is_string($artistFilter)) {
+if (!is_string($releaseView) || !in_array($releaseView, ['grid', 'list', 'table'], true) || !is_string($artistFilter)) {
     http_response_code(400);
     $pageTitle = 'Invalid release view';
 } else {
@@ -12,7 +12,7 @@ $releases = loadReleases();
 if ($artistFilter !== '' && is_string($artistFilter)) {
     $releases = array_filter($releases, fn(array $release): bool => $release['artist'] === $artistFilter);
 }
-if ($releaseView === 'details') {
+if ($releaseView === 'list') {
     uasort($releases, function (array $a, array $b): int {
         $dateKey = fn(string $date): string => implode('-', array_reverse(explode('-', $date)));
         return strcmp($dateKey($b['date']), $dateKey($a['date']));
@@ -36,11 +36,11 @@ if ($releaseView === 'details') {
   <div class="release-summary content-frame">
     <p class="page-summary"><?php echo count($releases); ?> releases<?php if ($artistFilter !== ''): ?> by <?php echo artistNameLink($artistFilter); ?>. <a href="/releases">Show all releases</a><?php endif; ?></p>
     <nav class="view-links" aria-label="Release views">
-      <?php foreach (['grid' => 'Grid', 'details' => 'Details', 'table' => 'Table'] as $view => $label):
+      <?php foreach (['grid' => 'Grid', 'list' => 'List', 'table' => 'Table'] as $view => $label):
           $query = ['view' => $view];
           if ($artistFilter !== '') { $query['artist'] = $artistFilter; }
       ?>
-      <a href="/releases?<?php echo escapeHtml(http_build_query($query, '', '&', PHP_QUERY_RFC3986)); ?>" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php if (($releaseView ?? '') === $view): ?> aria-current="page"<?php endif; ?>><svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo 'view_' . ($view === 'details' ? 'list' : $view); ?>"></use></svg></a>
+      <a href="/releases?<?php echo escapeHtml(http_build_query($query, '', '&', PHP_QUERY_RFC3986)); ?>" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php if (($releaseView ?? '') === $view): ?> aria-current="page"<?php endif; ?>><svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo 'view_' . $view; ?>"></use></svg></a>
       <?php endforeach; ?>
     </nav>
   </div>
@@ -68,14 +68,14 @@ if ($releaseView === 'details') {
     </table>
   </div>
   <?php else: ?>
-  <div class="release-grid<?php if ($releaseView === 'details'): ?> release-details<?php endif; ?>">
+  <div class="release-grid<?php if ($releaseView === 'list'): ?> release-list<?php endif; ?>">
     <?php foreach ($releases as $release): ?>
     <article class="release-card colored">
       <a class="release-cover" href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><picture><source media="(max-width: 799px)" srcset="<?php echo escapeHtml($release['cover']); ?>"><img src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></picture></a>
       <div class="entry-text">
         <h2><a href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><?php echo escapeHtml($release['title']); ?></a></h2>
         <p><?php echo artistNameLink($release['artist']); ?></p>
-        <?php if ($releaseView === 'details'): ?>
+        <?php if ($releaseView === 'list'): ?>
         <dl>
           <?php foreach (['catalogue' => ['Catalogue number', 'hash'], 'format' => ['Format', 'tag'], 'duration' => ['Duration', 'clock'], 'date' => ['Release date', 'calendar']] as $field => [$label, $icon]): if ($release[$field] === '') { continue; } ?>
           <div><dt><svg class="entry-metadata-icon" aria-hidden="true"><use href="/icons.svg#<?php echo $icon; ?>"></use></svg><?php echo $label; ?></dt><dd><?php echo escapeHtml($release[$field]); ?></dd></div>
