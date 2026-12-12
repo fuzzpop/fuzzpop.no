@@ -215,6 +215,9 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 .footer-logo { display: inline-block; margin-top: 16px; max-width: 100%; }
 .footer-logo img { display: block; height: 32px; max-width: 100%; width: auto; }
 .home-feature { padding: var(--text-panel-padding); }
+.home-feature > .site-intro { margin-block: 0; }
+.home-logo-panel { margin-block-start: var(--section-gap); }
+.brand-mark { display: block; height: auto; margin: 0 auto; max-width: 100%; width: 288px; }
 .artist-grid, .release-grid {
   display: grid;
   gap: 16px;
