@@ -49,13 +49,13 @@ if ($releaseView === 'list') {
     <table class="sortable release-table">
       <thead><tr>
         <?php foreach (['Cover' => 'lp', 'Artist' => 'person', 'Title' => 'text', 'Catalogue number' => 'hash', 'Format' => 'tag', 'Release date' => 'calendar', 'Spotify' => 'spotify'] as $label => $icon): ?>
-        <th><svg class="entry-metadata-icon" aria-hidden="true"><use href="/icons.svg#<?php echo $icon; ?>"></use></svg><?php echo $label; ?></th>
+        <th<?php if ($label === 'Cover'): ?> data-table-photo-column="large"<?php endif; ?>><svg class="entry-metadata-icon" aria-hidden="true"><use href="/icons.svg#<?php echo $icon; ?>"></use></svg><?php echo $label; ?></th>
         <?php endforeach; ?>
       </tr></thead>
       <tbody>
       <?php foreach ($releases as $release): ?>
       <tr>
-        <td><a href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><img class="table-cover" src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></a></td>
+        <td data-table-photo><a href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><img class="table-cover" src="<?php echo escapeHtml($release['thumbnail']); ?>" alt="<?php echo escapeHtml($release['title']); ?>"></a></td>
         <td><?php echo artistNameLink($release['artist']); ?></td>
         <td><a href="/release?a=<?php echo escapeHtml($release['slug']); ?>"><?php echo escapeHtml($release['title']); ?></a></td>
         <td><?php echo escapeHtml($release['catalogue']); ?></td>
