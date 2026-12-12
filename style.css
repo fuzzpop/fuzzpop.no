@@ -144,6 +144,9 @@ address { font-style: normal; }
 .top-heading .heading { display: flex; justify-content: center; min-width: 0; }
 .heading a { font-size: 28px; font-weight: bold; line-height: 32px; }
 .top-heading .heading img { display: block; height: 32px; max-width: 100%; width: auto; }
+
+/* Use the full header logo instead of the shared saver's inline favicon mask. */
+.site-ui-screen-saver-mark { mask-image: url("/img/fuzz_pop.svg") !important; }
 .menu-container { justify-self: start; }
 #settings-menu-container { justify-self: end; }
 .settings-toggle {

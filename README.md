@@ -15,6 +15,7 @@ background, header and sidebars, with the existing saved Settings choice.
 Palette variables replace page inversion so raster images and bitmap
 backgrounds stay unfiltered; counter-inversion with hue rotation can otherwise
 change saturated artwork. Only monochrome external SVG logos are inverted.
+Screen saver uses the full header logo, `/img/fuzz_pop.svg`, not the favicon.
 
 Releases supports `?view=grid` (default), `?view=list` and `?view=table`,
 plus `?artist=NAME`.
